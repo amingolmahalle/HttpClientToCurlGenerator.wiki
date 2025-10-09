@@ -1,6 +1,6 @@
 💡 The examples below use POST requests via the **HttpRequestMessage extension**, but the package also supports GET, PUT, DELETE, and PATCH, and works with JSON, XML, or other content types.
 
-## Code Example - CURL in String
+## CURL in String
 
 ```csharp
 using System;
@@ -24,7 +24,7 @@ class Program
     }
 }
 ```
-## Code Example - CURL in File
+## CURL in File
 ```csharp
 using System.Text;
 using System.Text.Json;
@@ -96,7 +96,7 @@ class Program
     }
 }
 ```
-## Code Example - CURL in Console
+## CURL in Console
 ```csharp
 using System.Text;
 using System.Text.Json;
