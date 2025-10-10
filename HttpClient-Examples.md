@@ -1,5 +1,7 @@
 ## CURL in String
 💡 The examples below use POST requests via the **HttpClient extension**.
+You can see more samples in the Functional Tests Directory.
+[More Samples](https://github.com/amingolmahalle/HttpClientToCurlGenerator/tree/master/tests/HttpClientToCurlGeneratorTest/FunctionalTest)
 
 ### Using HttpRequestMessage
 
@@ -227,9 +229,13 @@ class Program
             // Log the curl command for debugging or testing.
             // This generates a curl command that can be imported into Postman.
             // Use it to check and compare against all the requirements.
-            // Config is the second, and an optional parameter
+            // You can customize the console configuration if needed
+            // Config is the Second and an optional parameter. 
 
-            client.GenerateCurlInConsole(request, config => { config.EnableCodeBeautification = true; });
+            client.GenerateCurlInConsole(request, config => { 
+                                                 config.TurnOn = true; // Enable generating curl command to console
+                                                 config.NeedAddDefaultHeaders = true; // Specify if default headers should be included
+                                                 config.EnableCodeBeautification = false; });
 
             // Send the request
             HttpResponseMessage response = await client.SendAsync(request);
