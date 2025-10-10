@@ -24,9 +24,9 @@ class Program
         using var httpClient = new HttpClient();
         httpClient.BaseAddress = new Uri("http://localhost:1213/v1/");
 
-        string curl= httpClient.GenerateCurlInString(httpRequestMessage);
+        string curlResult = httpClient.GenerateCurlInString(httpRequestMessage);
         Console.WriteLine("Generated curl command:\n");
-        Console.WriteLine(curl);
+        Console.WriteLine(curlResult);
     }
 }
 ```
@@ -54,10 +54,10 @@ class Program
      using var httpClient = new HttpClient();
      httpClient.BaseAddress = new Uri("http://localhost:1213/v1/");
 
-     string curl= httpClient.GenerateCurlInString(
+     string curlResult = httpClient.GenerateCurlInString(
      HttpMethod.Post, requestUri, httpRequestHeaders, jsonContent);
         Console.WriteLine("Generated curl command:\n");
-        Console.WriteLine(curl);
+        Console.WriteLine(curlResult);
     }
 }
 ```
@@ -84,14 +84,14 @@ class Program
      httpClient.BaseAddress = new Uri("http://localhost:1213/v1/");
 
 
-     string curl= httpClient.GenerateCurlInString(
+     string curlResult = httpClient.GenerateCurlInString(
                             httpMethod: HttpMethod.Post, 
                             httpRequestHeaders: httpRequestHeaders, 
                             httpContent: jsonContent,
                             requestUri: string.Empty);
 
      Console.WriteLine("Generated curl command:\n");
-     Console.WriteLine(curl);
+     Console.WriteLine(curlResult);
     }
 }
 ```
@@ -116,11 +116,11 @@ class Program
      using var httpClient = new HttpClient();
      httpClient.BaseAddress = new Uri("http://localhost:1213/v1/");
 
-     string curl = httpClient.GenerateCurlInString(
+     string curlResult = httpClient.GenerateCurlInString(
      httpMethod: HttpMethod.Post, requestUri: requestUri, httpContent: jsonContent);
 
      Console.WriteLine("Generated curl command:\n");
-     Console.WriteLine(curl);
+     Console.WriteLine(curlResult);
     }
 }
 ```
