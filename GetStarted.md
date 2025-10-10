@@ -27,7 +27,7 @@ You have **3 Quick ways** to see the generated curl script result from **HttpCli
 #### Put it in a string variable
 
 ```csharp
-string curlScript = httpClientInstance.GenerateCurlInString(httpRequestMessage);
+string curlResult = httpClientInstance.GenerateCurlInString(httpRequestMessage);
 ```
 
 #### Show it in the IDE console
