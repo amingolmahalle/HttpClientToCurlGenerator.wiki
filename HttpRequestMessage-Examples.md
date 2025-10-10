@@ -27,6 +27,11 @@ class Program
 }
 ```
 ## CURL in File
+
+If the path variable is null or empty, then the file is created in yourProjectPath/bin/Debug/netx.0
+
+If the filename variable is null or empty, then the current date will be set for it with this format: yyyyMMdd
+
 ```csharp
 using System.Text;
 using HttpClientToCurl;
