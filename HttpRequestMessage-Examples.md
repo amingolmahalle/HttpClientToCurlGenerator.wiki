@@ -1,4 +1,4 @@
-💡 The examples below use POST requests via the **HttpRequestMessage extension**, but the package also supports GET, PUT, DELETE, and PATCH, and works with JSON, XML, or other content types.
+💡 The examples below use POST requests via the **HttpRequestMessage extension**.
 
 ## CURL in String
 
@@ -15,7 +15,9 @@ class Program
         string requestBody = /*lang=json,strict*/ @"{""name"":""sara"",""requestId"":10001001,""amount"":20000}";
 
         var requestUri = "api/test";
-        var httpRequestMessage = new HttpRequestMessage(HttpMethod.Post, requestUri) { Content = newStringContent(requestBody, Encoding.UTF8,MediaTypeNames.Application.Json) };
+        var httpRequestMessage = 
+                 new HttpRequestMessage(HttpMethod.Post, requestUri) 
+                { Content = newStringContent(requestBody, Encoding.UTF8,MediaTypeNames.Application.Json) };
         httpRequestMessage.Headers.Add("Authorization", "Bearer 4797c126-3f8a-454a-aff1-96c0220dae61");
         var baseAddress = new Uri("http://localhost:1213/v1/");
         string curl = httpRequestMessage.GenerateCurlInString(baseAddress);
@@ -27,44 +29,37 @@ class Program
 ## CURL in File
 ```csharp
 using System.Text;
-using System.Text.Json;
 using HttpClientToCurl;
 
 class Program
 {
     static async Task Main()
     {
-        string apiUrl = "https://jsonplaceholder.typicode.com/posts";
+        var requestUri = "api/test";
 
         // Create an instance of HttpClient
         HttpClient client = new();
+        var baseAddress = new Uri("http://localhost:1213/v1/");
 
         try
         {
-            // Create a sample JSON payload using a strongly-typed object
-            var payload = new
-            {
-                title = "New Post",
-                body = "This is the body of the new post",
-                userId = 1
-            };
-
-            // Serialize the object to a JSON string
-            string jsonPayload = JsonSerializer.Serialize(payload);
+            // Create a sample Serialized JSON 
+            string requestBody = /*lang=json,strict*/ @"{""name"":""sara"",""requestId"":10001001,""amount"":20000}";
 
             // Create HttpRequestMessage with the POST verb
-            HttpRequestMessage request = new(HttpMethod.Post, apiUrl);
+            HttpRequestMessage request = new(HttpMethod.Post, requestUri);
 
             // Set up the request headers
             request.Headers.Add("Authorization", "Bearer YourAccessToken"); // Add any necessary headers
-            // Set the request content with the JSON payload
-            request.Content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
 
-            var baseAddress = new Uri("https://jsonplaceholder.typicode.com");
+            // Set the request content with the requestBody 
+            request.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
 
-            // Generate a curl command and write it to a file for debugging or testing.
-            // This command can be imported into Postman for checking and comparing against all the requirements.
-            // Config is optional
+            // Log the curl command for debugging or testing.
+            // This generates a curl command that can be imported into Postman.
+            // Use it to check and compare against all the requirements.
+            // Config is the Second and an optional parameter
+
             request.GenerateCurlInFile(baseAddress, config =>
             {
                 // Customize file configuration if needed
@@ -74,6 +69,7 @@ class Program
                 config.NeedAddDefaultHeaders = true; // Specify if default headers should be included
             });
 
+            client.BaseAddress = baseAddress;
             // Send the request
             HttpResponseMessage response = await client.SendAsync(request);
 
@@ -99,46 +95,40 @@ class Program
 ## CURL in Console
 ```csharp
 using System.Text;
-using System.Text.Json;
 using HttpClientToCurl;
 
 class Program
 {
     static async Task Main()
     {
-        string apiUrl = "https://jsonplaceholder.typicode.com/posts";
+        var requestUri = "api/test";
 
         // Create an instance of HttpClient
         HttpClient client = new();
+        var baseAddress = new Uri("http://localhost:1213/v1/");
 
         try
         {
-            // Create a sample JSON payload using a strongly-typed object
-            var payload = new
-            {
-                title = "New Post",
-                body = "This is the body of the new post",
-                userId = 1
-            };
-
-            // Serialize the object to a JSON string
-            string jsonPayload = JsonSerializer.Serialize(payload);
+            // Create a sample Serialized JSON 
+            string requestBody = /*lang=json,strict*/ @"{""name"":""sara"",""requestId"":10001001,""amount"":20000}";
 
             // Create HttpRequestMessage with the POST verb
-            HttpRequestMessage request = new(HttpMethod.Post, apiUrl);
+            HttpRequestMessage request = new(HttpMethod.Post, requestUri);
 
             // Set up the request headers
             request.Headers.Add("Authorization", "Bearer YourAccessToken"); // Add any necessary headers
-            // Set the request content with the JSON payload
-            request.Content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
 
-            var baseAddress = new Uri("https://jsonplaceholder.typicode.com");
+            // Set the request content with the requestBody 
+            request.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
 
-            // Generate a curl command and write it to a file for debugging or testing.
-            // This command can be imported into Postman for checking and comparing against all the requirements.
-            // Config is optional
+            // Log the curl command for debugging or testing.
+            // This generates a curl command that can be imported into Postman.
+            // Use it to check and compare against all the requirements.
+            // Config is the Second and an optional parameter
+
             request.GenerateCurlInConsole(baseAddress, config => { config.EnableCodeBeautification = true; });
 
+            client.BaseAddress = baseAddress;
             // Send the request
             HttpResponseMessage response = await client.SendAsync(request);
 
