@@ -29,8 +29,17 @@ class Program
         string curlResult = httpClient.GenerateCurlInString(httpRequestMessage);
         Console.WriteLine("Generated curl command:\n");
         Console.WriteLine(curlResult);
+
+        // Send the request
+        HttpResponseMessage response = await httpClient.SendAsync(httpRequestMessage);
     }
 }
+```
+✅ Output:
+
+```bash
+curl -X POST 'http://localhost:1213/v1/api/test' -H 'Authorization: Bearer 4797c126-3f8a-454a-aff1-96c0220dae61'
+ -H 'Content-Type: application/json; charset=utf-8' -d '{"name":"sara","requestId":10001001,"amount":20000}'
 ```
 
 ### Without HttpRequestMessage
@@ -60,9 +69,19 @@ class Program
      HttpMethod.Post, requestUri, httpRequestHeaders, jsonContent);
         Console.WriteLine("Generated curl command:\n");
         Console.WriteLine(curlResult);
+
+    // Send the request
+    HttpResponseMessage response = await httpClient.PostAsync(requestUri, jsonContent);
     }
 }
 ```
+✅ Output:
+
+```bash
+curl -X POST 'http://localhost:1213/v1/api/test' -H 'Authorization: Bearer 4797c126-3f8a-454a-aff1-96c0220dae61' 
+-H 'Content-Type: application/json; charset=utf-8' -d '{"name":"sara","requestId":10001001,"amount":20000}'
+```
+
 ### Without HttpRequestMessage and RequestUri
 
 ```csharp
@@ -94,9 +113,19 @@ class Program
 
      Console.WriteLine("Generated curl command:\n");
      Console.WriteLine(curlResult);
+
+     // Send the request
+     HttpResponseMessage response = await httpClient.PostAsync(string.Empty, jsonContent);
     }
 }
 ```
+✅ Output:
+
+```bash
+curl -X POST 'http://localhost:1213/v1/' -H 'Authorization: Bearer 4797c126-3f8a-454a-aff1-96c0220dae61' 
+-H 'Content-Type: application/json; charset=utf-8' -d '{"name":"sara","requestId":10001001,"amount":20000}'
+```
+
 ### Without HttpRequestMessage and Headers
 
 ```csharp
@@ -111,26 +140,35 @@ class Program
     {
      var requestObject = new { name = "sara", requestId = 10001001, amount = 20000, };
 
-     JsonContent jsonContent = JsonContent.Create(requestObject);
+    JsonContent jsonContent = JsonContent.Create(requestObject);
 
-     var requestUri = "api/test";
+    var requestUri = "api/test";
 
-     using var httpClient = new HttpClient();
-     httpClient.BaseAddress = new Uri("http://localhost:1213/v1/");
+    using var httpClient = new HttpClient();
+    httpClient.BaseAddress = new Uri("http://localhost:1213/v1/");
 
-     string curlResult = httpClient.GenerateCurlInString(
-     httpMethod: HttpMethod.Post, requestUri: requestUri, httpContent: jsonContent);
+   string curlResult = httpClient.GenerateCurlInString(
+   httpMethod: HttpMethod.Post, requestUri: requestUri, httpContent: jsonContent);
 
-     Console.WriteLine("Generated curl command:\n");
-     Console.WriteLine(curlResult);
+   Console.WriteLine("Generated curl command:\n");
+   Console.WriteLine(curlResult);
+
+   // Send the request
+   HttpResponseMessage response = await httpClient.PostAsync(requestUri, jsonContent);
     }
 }
 ```
+✅ Output:
+
+```bash
+curl -X POST 'http://localhost:1213/v1/api/test' -H 'Content-Type: application/json; charset=utf-8'
+ -d '{"name":"sara","requestId":10001001,"amount":20000}'
+```
+
 ## CURL in File
 
-If the path variable is null or empty, then the file is created in yourProjectPath/bin/Debug/netx.0
-
-If the filename variable is null or empty, then the current date will be set for it with this format: yyyyMMdd
+In the file config option, if the path variable is null or empty, then the file is created in yourProjectPath/bin/Debug/netx.0 
+And if the filename variable is null or empty, then the current date will be set for it with this format: yyyyMMdd
 
 ```csharp
 using System.Text;
@@ -150,7 +188,7 @@ class Program
         try
         {
             // Create a sample Serialized JSON 
-             string requestBody = /*lang=json,strict*/ @"{""name"":""sara"",""requestId"":10001001,""amount"":20000}";
+            string requestBody = /*lang=json,strict*/ @"{""name"":""sara"",""requestId"":10001001,""amount"":20000}";
 
             // Create HttpRequestMessage with the POST verb
             HttpRequestMessage request = new(HttpMethod.Post, requestUri);
@@ -168,7 +206,7 @@ class Program
             {
                 // Customize file configuration if needed
                 config.TurnOn = true; // Enable generating curl command to file
-                config.Filename = "curl_commands.txt"; // Specify the file name
+                config.Filename = "curl_commands"; // Specify the file name
                 config.Path = "C:\\Path\\To\\Directory"; // Specify the directory path
                 config.NeedAddDefaultHeaders = true; // Specify if default headers should be included
             });
@@ -195,6 +233,12 @@ class Program
     }
 }
 ```
+✅ Output:
+```bash
+curl -X POST 'http://localhost:1213/v1/api/test' -H 'Authorization: Bearer YourAccessToken' 
+-H 'Content-Type: application/json; charset=utf-8' -d '{"name":"sara","requestId":10001001,"amount":20000}' 
+``` 
+
 ## CURL in Console
 
 ```csharp
@@ -260,4 +304,9 @@ class Program
 }
 
 ```
+✅ Output:
 
+```bash
+curl -X POST 'http://localhost:1213/v1/api/test' -H 'Authorization: Bearer YourAccessToken' 
+-H 'Content-Type: application/json; charset=utf-8' -d '{"name":"sara","requestId":10001001,"amount":20000}'
+```
