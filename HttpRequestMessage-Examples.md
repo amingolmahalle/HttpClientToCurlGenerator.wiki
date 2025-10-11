@@ -18,20 +18,25 @@ class Program
         var requestUri = "api/test";
         var httpRequestMessage = 
                  new HttpRequestMessage(HttpMethod.Post, requestUri) 
-                { Content = newStringContent(requestBody, Encoding.UTF8,MediaTypeNames.Application.Json) };
+                { Content = new StringContent(requestBody, Encoding.UTF8,MediaTypeNames.Application.Json) };
         httpRequestMessage.Headers.Add("Authorization", "Bearer 4797c126-3f8a-454a-aff1-96c0220dae61");
         var baseAddress = new Uri("http://localhost:1213/v1/");
-        string curl = httpRequestMessage.GenerateCurlInString(baseAddress);
+        string curlResult = httpRequestMessage.GenerateCurlInString(baseAddress);
         Console.WriteLine("Generated curl command:\n");
-        Console.WriteLine(curl);
+        Console.WriteLine(curlResult);
     }
 }
 ```
+✅ Output:
+
+```bash
+curl -X POST 'http://localhost:1213/v1/api/test' -H 'Authorization: Bearer 4797c126-3f8a-454a-aff1-96c0220dae61' 
+-H 'Content-Type: application/json; charset=utf-8' -d '{"name":"sara","requestId":10001001,"amount":20000}'
+```
+
 ## CURL in File
 
-If the path variable is null or empty, then the file is created in yourProjectPath/bin/Debug/netx.0
-
-If the filename variable is null or empty, then the current date will be set for it with this format: yyyyMMdd
+In the file config option, if the path variable is null or empty, then the file is created in yourProjectPath/bin/Debug/netx.0 And if the filename variable is null or empty, then the current date will be set for it with this format: yyyyMMdd
 
 ```csharp
 using System.Text;
@@ -70,7 +75,7 @@ class Program
             {
                 // Customize file configuration if needed
                 config.TurnOn = true; // Enable generating curl command to file
-                config.Filename = "curl_commands.txt"; // Specify the file name
+                config.Filename = "curl_commands"; // Specify the file name
                 config.Path = "C:\\Path\\To\\Directory"; // Specify the directory path
                 config.NeedAddDefaultHeaders = true; // Specify if default headers should be included
             });
@@ -97,6 +102,11 @@ class Program
         }
     }
 }
+```
+✅ Output:
+```bash
+curl -X POST 'http://localhost:1213/v1/api/test' -H 'Authorization: Bearer YourAccessToken' 
+-H 'Content-Type: application/json; charset=utf-8' -d '{"name":"sara","requestId":10001001,"amount":20000}' 
 ```
 ## CURL in Console
 ```csharp
@@ -160,4 +170,9 @@ class Program
         }
     }
 }
+```
+✅ Output:
+```bash
+curl -X POST 'http://localhost:1213/v1/api/test' -H 'Authorization: Bearer YourAccessToken' 
+-H 'Content-Type: application/json; charset=utf-8' -d '{"name":"sara","requestId":10001001,"amount":20000}'
 ```
