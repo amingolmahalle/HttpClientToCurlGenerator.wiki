@@ -36,7 +36,7 @@ curl -X POST 'http://localhost:1213/v1/api/test' -H 'Authorization: Bearer 4797c
 
 ## CURL in File
 
-In the file config option, if the path variable is null or empty, then the file is created in yourProjectPath/bin/Debug/netx.0 And if the filename variable is null or empty, then the current date will be set for it with this format: yyyyMMdd
+In the file config option, if the path variable is null or empty, then the file is created in **yourProjectPath/bin/Debug/netx.0** And if the filename variable is null or empty, then the current date will be set for it with this format: **yyyyMMdd**
 
 ```csharp
 using System.Text;
@@ -49,7 +49,7 @@ class Program
         var requestUri = "api/test";
 
         // Create an instance of HttpClient
-        HttpClient client = new();
+        HttpClient httpClient = new();
         var baseAddress = new Uri("http://localhost:1213/v1/");
 
         try
@@ -58,20 +58,20 @@ class Program
             string requestBody = /*lang=json,strict*/ @"{""name"":""sara"",""requestId"":10001001,""amount"":20000}";
 
             // Create HttpRequestMessage with the POST verb
-            HttpRequestMessage request = new(HttpMethod.Post, requestUri);
+            HttpRequestMessage httpRequestMessage = new(HttpMethod.Post, requestUri);
 
             // Set up the request headers
-            request.Headers.Add("Authorization", "Bearer YourAccessToken"); // Add any necessary headers
+            httpRequestMessage.Headers.Add("Authorization", "Bearer YourAccessToken"); // Add any necessary headers
 
             // Set the request content with the requestBody 
-            request.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
+            httpRequestMessage.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
 
             // Log the curl command for debugging or testing.
             // This generates a curl command that can be imported into Postman.
             // Use it to check and compare against all the requirements.
             // Config is the second, and an optional parameter
 
-            request.GenerateCurlInFile(baseAddress, config =>
+            httpRequestMessage.GenerateCurlInFile(baseAddress, config =>
             {
                 // Customize file configuration if needed
                 config.TurnOn = true; // Enable generating curl command to file
@@ -80,9 +80,9 @@ class Program
                 config.NeedAddDefaultHeaders = true; // Specify if default headers should be included
             });
 
-            client.BaseAddress = baseAddress;
+            httpClient.BaseAddress = baseAddress;
             // Send the request
-            HttpResponseMessage response = await client.SendAsync(request);
+            HttpResponseMessage response = await httpClient.SendAsync(httpRequestMessage);
 
             // Check if the request was successful (status code 200-299)
             if (response.IsSuccessStatusCode)
@@ -120,7 +120,7 @@ class Program
         var requestUri = "api/test";
 
         // Create an instance of HttpClient
-        HttpClient client = new();
+        HttpClient httpClient = new();
         var baseAddress = new Uri("http://localhost:1213/v1/");
 
         try
@@ -129,13 +129,13 @@ class Program
             string requestBody = /*lang=json,strict*/ @"{""name"":""sara"",""requestId"":10001001,""amount"":20000}";
 
             // Create HttpRequestMessage with the POST verb
-            HttpRequestMessage request = new(HttpMethod.Post, requestUri);
+            HttpRequestMessage httpRequestMessage = new(HttpMethod.Post, requestUri);
 
             // Set up the request headers
-            request.Headers.Add("Authorization", "Bearer YourAccessToken"); // Add any necessary headers
+            httpRequestMessage.Headers.Add("Authorization", "Bearer YourAccessToken"); // Add any necessary headers
 
             // Set the request content with the requestBody 
-            request.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
+            httpRequestMessage.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
 
             // Log the curl command for debugging or testing.
             // This generates a curl command that can be imported into Postman.
@@ -143,14 +143,16 @@ class Program
             // You can customize the console configuration if needed
             // Config is the Second and an optional parameter. 
 
-            request.GenerateCurlInConsole(baseAddress, config => { 
-                                                 config.TurnOn = true; // Enable generating curl command to console
-                                                 config.NeedAddDefaultHeaders = true; // Specify if default headers should be included
-                                                 config.EnableCodeBeautification = false; });
+            httpRequestMessage.GenerateCurlInConsole(baseAddress, config =>
+            {
+                config.TurnOn = true; // Enable generating curl command to console
+                config.NeedAddDefaultHeaders = true; // Specify if default headers should be included
+                config.EnableCodeBeautification = false;
+            });
 
-            client.BaseAddress = baseAddress;
+            httpClient.BaseAddress = baseAddress;
             // Send the request
-            HttpResponseMessage response = await client.SendAsync(request);
+            HttpResponseMessage response = await httpClient.SendAsync(httpRequestMessage);
 
             // Check if the request was successful (status code 200-299)
             if (response.IsSuccessStatusCode)
