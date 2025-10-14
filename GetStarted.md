@@ -1,11 +1,11 @@
-# 🚀 Get Started
+# Get Started
 
 It’s easy to use **HttpClientToCurl**!  
 You need to install the package in your **.NET** project and use the sample codes below to see how to call and work with the extensions.
 
 ---
 
-## 📦 Installation
+## Installation
 
 To add the package to your project from **NuGet**, use the following command:
 
@@ -16,7 +16,7 @@ dotnet add package HttpClientToCurl
 Or visit the NuGet page here: <a href="https://www.nuget.org/packages/HttpClientToCurl" target="_blank">HttpClientToCurl</a>
 
 ---
-## ⚡ Quick Start
+## Quick Start
 
 You can see quick samples of getting curl from **HttpClient** or **HttpRequestMessage** in .NET below:
 
@@ -51,7 +51,7 @@ You have **3 Quick ways** to see the generated curl script result from **HttpReq
 #### Put it in a string variable
 
 ```csharp
-string curlResult = httpRequestMessage.GenerateCurlInString(new Uri("http://localhost:1213/v1/"));
+string curlResult = httpRequestMessageInstance.GenerateCurlInString(new Uri("http://localhost:1213/v1/"));
 ```
 
 #### Show it in the IDE console
