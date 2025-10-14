@@ -1,0 +1,3 @@
+* [how-to-create-curl-from-httpclient](https://learn.microsoft.com/en-us/answers/questions/1509102/how-to-create-curl-from-httpclient)
+* [How to Generate cURL Script of the HttpClient in .NET](https://www.c-sharpcorner.com/article/how-to-generate-curl-script-of-the-httpclient-in-net/)
+* [New Feature in HttpClientToCurl for .NET: Debugging HttpRequestMessage Made Easy](https://medium.com/@mozhgan.etaati/new-feature-in-httpclienttocurl-for-net-debugging-httprequestmessage-made-easy-18cb66dd55f0)
