@@ -1,5 +1,3 @@
-# Get Started
-
 It’s easy to use **HttpClientToCurl**!  
 You need to install the package in your **.NET** project and use the sample codes below to see how to call and work with the extensions.
 
