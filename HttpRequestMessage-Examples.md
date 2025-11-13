@@ -1,5 +1,5 @@
 💡 The examples below use POST requests via the **HttpRequestMessage extension**.You can see more samples in the Functional Tests Directory.
-[More Samples](https://github.com/amingolmahalle/HttpClientToCurlGenerator/tree/master/HttpRequestMessageToCurlTest/FunctionalTest)
+[More Samples](https://github.com/amingolmahalle/HttpClientToCurlGenerator/tree/master/tests/HttpRequestMessageToCurlTest/FunctionalTest)
 
 ## CURL in String
 
