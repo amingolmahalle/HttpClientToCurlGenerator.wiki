@@ -1,7 +1,7 @@
 ## CURL in String
 💡 The examples below use POST requests via the **HttpClient extension**.
 You can see more samples in the Functional Tests Directory.
-[More Samples](https://github.com/amingolmahalle/HttpClientToCurlGenerator/tree/master/tests/HttpClientToCurlGeneratorTest/FunctionalTest)
+[More Samples](https://github.com/amingolmahalle/HttpClientToCurlGenerator/blob/master/tests/HttpClientToCurlTest/FunctionalTest)
 
 ### Using HttpRequestMessage
 
