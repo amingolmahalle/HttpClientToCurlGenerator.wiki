@@ -39,7 +39,7 @@ httpClientInstance.GenerateCurlInConsole(httpRequestMessage);
 httpClientInstance.GenerateCurlInFile(httpRequestMessage);
 ```
 *Additionally*, there is another overload option for adding everything as plain:
-```cs
+```
 httpClientInstance.GenerateCurlInString(yourHttpMethod, "yourRequestUri", "yourHeader", "yourContent");
 ```
 ### HttpRequestMessage Extension
@@ -62,3 +62,82 @@ httpRequestMessageInstance.GenerateCurlInConsole(new Uri("http://localhost:1213/
 ```csharp
 httpRequestMessageInstance.GenerateCurlInFile(new Uri("http://localhost:1213/v1/"));
 ```
+## Advanced Configuration (Optional)
+
+The library works out of the box with no configuration required. When you need more control, each generation method accepts an optional configuration delegate that lets you customize the generated cURL.
+
+#### Generate in Console
+
+Writes the generated cURL command to the console.
+
+```csharp
+httpClient.GenerateCurlInConsole(
+    httpRequestMessage,
+    cfg =>
+    {
+        cfg.TurnOn = true;
+        cfg.NeedAddDefaultHeaders = true;
+        cfg.EnableCodeBeautification = false;
+        cfg.RedactedHeaders = sensitiveHeaders;
+    });
+```
+
+| Configuration | Description | Default |
+|---------------|-------------|---------|
+| `TurnOn` | Enables or disables cURL generation. | `true` |
+| `NeedAddDefaultHeaders` | Includes default `HttpClient` headers in the generated cURL. | `true` |
+| `EnableCodeBeautification` | Applies syntax highlighting/coloring in the console. | `false` |
+| `RedactedHeaders` | Redacts the values of specified headers in the generated cURL. | `null` |
+
+> **Note**
+> Some IDE consoles automatically wrap long lines. If that happens, copy the output and remove the inserted line breaks before using the cURL command.
+
+---
+
+#### Generate in File
+
+Writes the generated cURL command to a `.curl` file.
+
+```csharp
+httpClient.GenerateCurlInFile(
+    httpRequestMessage,
+    cfg =>
+    {
+        cfg.TurnOn = true;
+        cfg.NeedAddDefaultHeaders = true;
+        cfg.Filename = "request.curl";
+        cfg.Path = @"C:\Temp";
+        cfg.RedactedHeaders = sensitiveHeaders;
+    });
+```
+
+| Configuration | Description | Default |
+|---------------|-------------|---------|
+| `TurnOn` | Enables or disables file generation. | `true` |
+| `NeedAddDefaultHeaders` | Includes default `HttpClient` headers in the generated cURL. | `true` |
+| `Filename` | Specifies the output filename. | Current date (for example, `20220910.curl`) |
+| `Path` | Specifies the directory where the file is saved. | `ProjectDirectory/bin/Debug/netX` |
+| `RedactedHeaders` | Redacts the values of specified headers in the generated cURL. | `null` |
+
+---
+
+#### Generate as String
+
+Returns the generated cURL command as a string.
+
+```csharp
+string curlResult = httpClient.GenerateCurlInString(
+    httpRequestMessage,
+    cfg =>
+    {
+        cfg.RedactedHeaders = sensitiveHeaders;
+    });
+```
+
+| Configuration | Description | Default |
+|---------------|-------------|---------|
+| `RedactedHeaders` | Redacts the values of specified headers in the generated cURL. | `null` |
+
+---
+
+You can see more samples in the Functional Tests Directory. [More Samples](https://github.com/amingolmahalle/HttpClientToCurlGenerator/blob/master/tests/HttpClientToCurlTest/FunctionalTest)
