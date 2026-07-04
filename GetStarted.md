@@ -66,7 +66,7 @@ httpRequestMessageInstance.GenerateCurlInFile(new Uri("http://localhost:1213/v1/
 
 The library works out of the box with no configuration required. When you need more control, each generation method accepts an optional configuration delegate that lets you customize the generated cURL.
 
-#### Generate in Console
+#### Show it in the IDE console
 
 Writes the generated cURL command to the console.
 
@@ -94,7 +94,7 @@ httpClient.GenerateCurlInConsole(
 
 ---
 
-#### Generate in File
+#### Write it into a file
 
 Writes the generated cURL command to a `.curl` file.
 
@@ -121,7 +121,7 @@ httpClient.GenerateCurlInFile(
 
 ---
 
-#### Generate as String
+#### Put it in a string variable
 
 Returns the generated cURL command as a string.
 
