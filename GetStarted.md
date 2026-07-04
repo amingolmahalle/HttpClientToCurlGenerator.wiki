@@ -140,4 +140,4 @@ string curlResult = httpClient.GenerateCurlInString(
 
 ---
 
-You can see more samples in the Functional Tests Directory. [More Samples](https://github.com/amingolmahalle/HttpClientToCurlGenerator/blob/master/tests/HttpClientToCurlTest/FunctionalTest)
+* You can see **more samples** in the Functional Tests Directory. [More Samples](https://github.com/amingolmahalle/HttpClientToCurlGenerator/blob/master/tests/HttpClientToCurlTest/FunctionalTest)
